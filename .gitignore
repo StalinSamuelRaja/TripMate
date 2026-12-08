@@ -17,6 +17,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Claude Code app config (machine-specific)
+.claude/
+
 # Build output (if added in future)
 dist/
 build/

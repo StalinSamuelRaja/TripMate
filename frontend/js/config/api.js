@@ -5,7 +5,11 @@
    ============================================================ */
 
 const API_CONFIG = {
-  BASE_URL: 'http://localhost:5000/api',
+  // Development: 'http://localhost:5000/api'
+  // Production:  replace with your Render backend URL
+  BASE_URL: window.location.hostname === 'localhost'
+    ? 'http://localhost:5000/api'
+    : 'https://tripmate-kb36.onrender.com',
 };
 
 /**

@@ -9,7 +9,7 @@ const API_CONFIG = {
   // Production:  replace with your Render backend URL
   BASE_URL: window.location.hostname === 'localhost'
     ? 'http://localhost:5000/api'
-    : 'https://tripmate-kb36.onrender.com',
+    : 'https://tripmate-kb36.onrender.com/api',
 };
 
 /**

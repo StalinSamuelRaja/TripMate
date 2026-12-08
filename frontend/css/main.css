@@ -7,30 +7,30 @@
 
 /* ── CSS Custom Properties ── */
 :root {
-  /* Brand Colors */
-  --primary:        #0D2137;
-  --primary-light:  #1A4A7A;
-  --secondary:      #2176AE;
-  --accent:         #F5A623;
-  --accent-dark:    #D4890A;
-  --accent-light:   #FFF3CD;
+  /* Brand Colors — Deep Midnight Teal + Soft Pearl + Vibrant Neon Lime */
+  --primary:        #0B2D2D;
+  --primary-light:  #1A5C5C;
+  --secondary:      #1E8575;
+  --accent:         #AAFF00;
+  --accent-dark:    #88CC00;
+  --accent-light:   #EFFFCC;
   --success:        #27AE60;
   --danger:         #E74C3C;
 
-  /* Neutrals */
+  /* Neutrals — Pearl tones */
   --white:          #FFFFFF;
-  --light-bg:       #F8FAFB;
-  --light-gray:     #F1F5F9;
-  --border:         #E2E8F0;
+  --light-bg:       #F5F0E8;
+  --light-gray:     #EDE8DF;
+  --border:         #DDD8CE;
 
   /* Text */
-  --text-dark:      #1A202C;
-  --text-medium:    #4A5568;
-  --text-light:     #718096;
+  --text-dark:      #0B1E1E;
+  --text-medium:    #3D5050;
+  --text-light:     #6B8080;
 
   /* Gradients */
-  --grad-primary:   linear-gradient(135deg, #0D2137 0%, #2176AE 100%);
-  --grad-hero:      linear-gradient(135deg, rgba(13,33,55,0.88) 0%, rgba(33,118,174,0.70) 100%);
+  --grad-primary:   linear-gradient(135deg, #0B2D2D 0%, #1E8575 100%);
+  --grad-hero:      linear-gradient(135deg, rgba(11,45,45,0.88) 0%, rgba(30,133,117,0.70) 100%);
   --grad-card:      linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.20) 60%, transparent 100%);
 
   /* Shadows */
@@ -131,21 +131,21 @@ h1,h2,h3,h4,h5,h6 { line-height: 1.2; }
 .btn-primary {
   background: var(--grad-primary);
   color: var(--white);
-  box-shadow: 0 4px 15px rgba(13,33,55,0.3);
+  box-shadow: 0 4px 15px rgba(11,45,45,0.35);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(13,33,55,0.4);
+  box-shadow: 0 8px 25px rgba(11,45,45,0.5);
 }
 .btn-accent {
   background: var(--accent);
-  color: var(--white);
-  box-shadow: 0 4px 15px rgba(245,166,35,0.35);
+  color: var(--primary);
+  box-shadow: 0 4px 15px rgba(170,255,0,0.4);
 }
 .btn-accent:hover {
   background: var(--accent-dark);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(245,166,35,0.45);
+  box-shadow: 0 8px 25px rgba(170,255,0,0.5);
 }
 .btn-outline {
   background: transparent;
@@ -173,9 +173,9 @@ h1,h2,h3,h4,h5,h6 { line-height: 1.2; }
   font-size: 0.75rem;
   font-weight: 600;
 }
-.badge-primary { background: rgba(13,33,55,0.08); color: var(--primary-light); }
-.badge-secondary { background: rgba(33,118,174,0.1); color: var(--secondary); }
-.badge-accent   { background: rgba(245,166,35,0.15); color: var(--accent-dark); }
+.badge-primary { background: rgba(11,45,45,0.08); color: var(--primary-light); }
+.badge-secondary { background: rgba(30,133,117,0.12); color: var(--secondary); }
+.badge-accent   { background: rgba(170,255,0,0.18); color: var(--accent-dark); }
 .badge-success  { background: rgba(39,174,96,0.1);   color: var(--success); }
 
 /* ── Loading Spinner ── */
@@ -215,7 +215,7 @@ h1,h2,h3,h4,h5,h6 { line-height: 1.2; }
 
 /* ── Rating Stars ── */
 .stars { display: flex; align-items: center; gap: 2px; }
-.stars i { color: var(--accent); font-size: 0.8125rem; }
+.stars i { color: var(--accent-dark); font-size: 0.8125rem; }
 .rating-count { font-size: 0.8125rem; color: var(--text-light); margin-left: 6px; }
 
 /* ── Toast Notifications ── */

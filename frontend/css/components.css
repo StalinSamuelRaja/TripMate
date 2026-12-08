@@ -73,7 +73,7 @@
 /* Nav CTA */
 .nav-cta {
   background: var(--accent) !important;
-  color: var(--white) !important;
+  color: var(--primary) !important;
   padding: 9px 22px;
   border-radius: var(--r-full);
   font-weight: 600;
@@ -172,7 +172,7 @@
   position: absolute;
   top: 14px;
   left: 14px;
-  background: rgba(13,33,55,0.75);
+  background: rgba(11,45,45,0.80);
   backdrop-filter: blur(4px);
   color: var(--white);
   padding: 4px 12px;
@@ -196,7 +196,7 @@
   font-weight: 600;
   color: var(--white);
 }
-.card-rating i { color: var(--accent); font-size: 0.75rem; }
+.card-rating i { color: var(--accent-dark); font-size: 0.75rem; }
 
 .card-body {
   padding: 20px;
@@ -291,7 +291,7 @@
   font-size: 0.9375rem;
   transition: all var(--t-fast);
 }
-.footer-social a:hover { background: var(--accent); color: var(--white); transform: translateY(-2px); }
+.footer-social a:hover { background: var(--accent); color: var(--primary); transform: translateY(-2px); }
 .footer-col h4 {
   font-size: 1rem;
   font-weight: 700;

@@ -54,7 +54,7 @@
 }
 .filter-search:focus-within {
   border-color: var(--secondary);
-  box-shadow: 0 0 0 3px rgba(33,118,174,0.08);
+  box-shadow: 0 0 0 3px rgba(30,133,117,0.1);
   background: var(--white);
 }
 .filter-search i { color: var(--text-light); font-size: 0.9rem; }
@@ -162,7 +162,7 @@
   background: var(--grad-primary);
   color: var(--white);
   border-color: transparent;
-  box-shadow: 0 4px 12px rgba(13,33,55,0.25);
+  box-shadow: 0 4px 12px rgba(11,45,45,0.3);
 }
 
 /* ── DESTINATIONS GRID ── */

@@ -1,0 +1,188 @@
+/* ============================================================
+   EXPLORE.CSS — Explore Destinations Page
+   ============================================================ */
+
+/* ── EXPLORE HEADER ── */
+.explore-header {
+  background: var(--grad-primary);
+  padding: 120px 0 56px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.explore-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15;
+}
+.explore-header .container { position: relative; z-index: 1; }
+.explore-header .section-title { color: var(--white); }
+.explore-header .section-subtitle { color: rgba(255,255,255,0.80); margin: 0 auto; }
+
+/* ── FILTERS ── */
+.explore-filters {
+  background: var(--white);
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.filters-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.filter-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--light-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 10px 20px;
+  flex: 1;
+  min-width: 220px;
+  max-width: 320px;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.filter-search:focus-within {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(33,118,174,0.08);
+  background: var(--white);
+}
+.filter-search i { color: var(--text-light); font-size: 0.9rem; }
+.filter-search input {
+  border: none;
+  background: none;
+  font-size: 0.9375rem;
+  color: var(--text-dark);
+  flex: 1;
+  min-width: 0;
+}
+.filter-search input::placeholder { color: var(--text-light); }
+.filter-search .clear-search {
+  display: none;
+  color: var(--text-light);
+  font-size: 0.875rem;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.filter-search .clear-search:hover { color: var(--danger); }
+
+.filter-select {
+  position: relative;
+  flex-shrink: 0;
+}
+.filter-select select {
+  appearance: none;
+  background: var(--light-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-full);
+  padding: 10px 36px 10px 18px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: border-color var(--t-fast);
+  min-width: 150px;
+}
+.filter-select select:focus { border-color: var(--secondary); }
+.filter-select::after {
+  content: '\f107';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+  font-size: 0.8125rem;
+}
+
+.filter-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.btn-clear-filters {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  background: none;
+  border: 1.5px solid var(--border);
+  padding: 9px 18px;
+  border-radius: var(--r-full);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  display: none;
+}
+.btn-clear-filters:hover { border-color: var(--danger); color: var(--danger); }
+.btn-clear-filters.visible { display: inline-flex; }
+
+/* Results Info */
+.results-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.results-count {
+  font-size: 0.9375rem;
+  color: var(--text-light);
+}
+.results-count strong { color: var(--text-dark); font-weight: 700; }
+
+/* Category Pills */
+.category-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.category-pill {
+  padding: 8px 18px;
+  border-radius: var(--r-full);
+  border: 1.5px solid var(--border);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-medium);
+  background: var(--white);
+  cursor: pointer;
+  transition: all var(--t-fast);
+  white-space: nowrap;
+}
+.category-pill:hover { border-color: var(--secondary); color: var(--secondary); }
+.category-pill.active {
+  background: var(--grad-primary);
+  color: var(--white);
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(13,33,55,0.25);
+}
+
+/* ── DESTINATIONS GRID ── */
+.explore-main { padding: 48px 0; }
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+/* Load More */
+.load-more-wrapper { text-align: center; margin-top: 20px; }
+#load-more-btn {
+  min-width: 200px;
+  position: relative;
+}
+.load-more-info {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-top: 12px;
+}

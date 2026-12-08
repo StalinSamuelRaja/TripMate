@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Destination details — attractions, travel tips, budget and best time to visit." />
+  <title>Destination Details — TripMate</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/destination-details.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar transparent" id="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="../index.html" class="nav-logo">
+        <i class="fas fa-paper-plane"></i> Trip<em>Mate</em>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="explore.html" class="active">Explore</a></li>
+        <li><a href="../index.html#packages">Packages</a></li>
+        <li><a href="../index.html#why-choose">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a href="explore.html" class="nav-cta btn">Get Started</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav class="nav-mobile" id="nav-mobile">
+    <a href="../index.html">Home</a>
+    <a href="explore.html" class="active">Explore</a>
+    <a href="../index.html#packages">Packages</a>
+    <a href="../index.html#why-choose">About</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="explore.html" class="btn btn-primary btn-full">Get Started</a>
+  </nav>
+
+  <!-- Loading State (shown while fetching destination) -->
+  <div id="page-loading" style="min-height:100vh;display:flex;align-items:center;justify-content:center;">
+    <div class="loading-wrapper">
+      <div class="spinner"></div>
+      <span>Loading destination…</span>
+    </div>
+  </div>
+
+  <!-- Main Content (hidden until loaded) -->
+  <div id="page-content" style="display:none;">
+
+    <!-- DESTINATION HERO -->
+    <section class="details-hero" id="details-hero" aria-label="Destination hero">
+      <div class="details-hero-bg" id="hero-bg"></div>
+      <div class="details-hero-overlay"></div>
+      <div class="container">
+        <div class="details-hero-content">
+          <nav class="details-breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="explore.html">Explore</a>
+            <i class="fas fa-chevron-right"></i>
+            <span id="breadcrumb-name">Destination</span>
+          </nav>
+
+          <div class="details-meta" style="margin-bottom:12px;">
+            <span class="badge badge-accent" id="hero-category"></span>
+          </div>
+
+          <h1 class="details-title" id="hero-title">Loading…</h1>
+
+          <div class="details-meta">
+            <div class="details-meta-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span id="hero-location">—</span>
+            </div>
+            <div class="details-meta-item">
+              <i class="fas fa-star" style="color:var(--accent);"></i>
+              <span id="hero-rating">—</span>
+            </div>
+            <div class="details-meta-item">
+              <i class="fas fa-wallet"></i>
+              <span id="hero-budget">—</span>
+            </div>
+            <div class="details-meta-item">
+              <i class="fas fa-calendar-alt"></i>
+              <span id="hero-season">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery-section" aria-label="Destination gallery">
+      <div class="container">
+        <div class="gallery-main" id="gallery-main" data-aos="fade-up">
+          <img src="" alt="Destination photo" id="gallery-main-img" />
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs" data-aos="fade-up" data-aos-delay="100">
+          <!-- Injected by destination-details.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAILS BODY -->
+    <section class="details-body" aria-label="Destination information">
+      <div class="container">
+        <div class="details-grid">
+
+          <!-- LEFT COLUMN -->
+          <div class="details-left">
+
+            <!-- Description -->
+            <div data-aos="fade-up">
+              <h2 class="details-section-title">
+                <i class="fas fa-info-circle"></i> About this Destination
+              </h2>
+              <p class="details-description" id="details-description">Loading description…</p>
+            </div>
+
+            <!-- Attractions -->
+            <div data-aos="fade-up">
+              <h2 class="details-section-title">
+                <i class="fas fa-map-pin"></i> Top Attractions
+              </h2>
+              <div class="attractions-list" id="attractions-list">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <!-- Travel Tips -->
+            <div data-aos="fade-up">
+              <h2 class="details-section-title">
+                <i class="fas fa-lightbulb"></i> Travel Tips
+              </h2>
+              <div class="tips-list" id="tips-list">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+          </div><!-- /details-left -->
+
+          <!-- RIGHT COLUMN — Sidebar -->
+          <aside class="details-sidebar" aria-label="Destination quick info">
+
+            <!-- Quick Info Card -->
+            <div class="info-card" data-aos="fade-up">
+              <div class="info-card-header">
+                <h3><i class="fas fa-info-circle"></i> Quick Information</h3>
+              </div>
+              <div class="info-card-body">
+                <div class="info-row">
+                  <div class="info-row-icon"><i class="fas fa-map-marker-alt"></i></div>
+                  <div class="info-row-content">
+                    <p class="info-row-label">Location</p>
+                    <p class="info-row-value" id="info-location">—</p>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-row-icon"><i class="fas fa-tag"></i></div>
+                  <div class="info-row-content">
+                    <p class="info-row-label">Category</p>
+                    <p class="info-row-value" id="info-category">—</p>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-row-icon"><i class="fas fa-flag"></i></div>
+                  <div class="info-row-content">
+                    <p class="info-row-label">State</p>
+                    <p class="info-row-value" id="info-state">—</p>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-row-icon"><i class="fas fa-calendar-check"></i></div>
+                  <div class="info-row-content">
+                    <p class="info-row-label">Best Time to Visit</p>
+                    <p class="info-row-value" id="info-season">—</p>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-row-icon"><i class="fas fa-wallet"></i></div>
+                  <div class="info-row-content">
+                    <p class="info-row-label">Estimated Budget (per person)</p>
+                    <p class="info-row-value budget" id="info-budget">—</p>
+                  </div>
+                </div>
+                <div class="info-row">
+                  <div class="info-row-icon"><i class="fas fa-star"></i></div>
+                  <div class="info-row-content">
+                    <p class="info-row-label">Rating</p>
+                    <div class="stars" id="info-stars"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA Card -->
+            <div class="info-card" data-aos="fade-up" data-aos-delay="100">
+              <div class="info-card-header">
+                <h3><i class="fas fa-compass"></i> Plan Your Trip</h3>
+              </div>
+              <div class="info-card-body" style="padding:24px;">
+                <p style="font-size:0.9375rem;color:var(--text-medium);margin-bottom:20px;line-height:1.6;">
+                  Ready to explore this destination? Start planning your perfect trip today.
+                </p>
+                <a href="explore.html" class="btn btn-primary btn-full" style="margin-bottom:10px;">
+                  <i class="fas fa-search"></i> Explore More
+                </a>
+                <a href="../index.html#packages" class="btn btn-outline btn-full">
+                  <i class="fas fa-suitcase"></i> View Packages
+                </a>
+              </div>
+            </div>
+
+          </aside>
+        </div><!-- /details-grid -->
+      </div>
+    </section>
+
+  </div><!-- /#page-content -->
+
+  <!-- Error State -->
+  <div id="page-error" style="display:none;min-height:60vh;display:none;align-items:center;justify-content:center;">
+    <div class="empty-state">
+      <i class="fas fa-exclamation-circle empty-icon"></i>
+      <h3>Destination Not Found</h3>
+      <p>The destination you're looking for doesn't exist or has been removed.</p>
+      <a href="explore.html" class="btn btn-primary" style="margin-top:24px;">
+        <i class="fas fa-compass"></i> Back to Explore
+      </a>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-label="Image lightbox" role="dialog">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">
+      <i class="fas fa-times"></i>
+    </button>
+    <img src="" alt="Gallery image" id="lightbox-img" />
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo">
+            <i class="fas fa-paper-plane"></i> Trip<em>Mate</em>
+          </a>
+          <p>Your trusted travel companion for discovering India's most beautiful destinations.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html">Home</a>
+          <a href="explore.html">Explore</a>
+          <a href="../index.html#packages">Packages</a>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <a href="explore.html?category=Hill+Station">Hill Stations</a>
+          <a href="explore.html?category=Beach">Beaches</a>
+          <a href="explore.html?category=Historical">Historical</a>
+          <a href="explore.html?category=Adventure">Adventure</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i><span>hello@tripmate.in</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone"></i><span>+91 96268 52787</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 TripMate. All rights reserved.</span>
+        <span>Made with <i class="fas fa-heart" style="color:#E74C3C;"></i> for Indian travellers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="../js/config/api.js"></script>
+  <script src="../js/utils/helpers.js"></script>
+  <script src="../js/services/destinationService.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/pages/destination-details.js"></script>
+</body>
+</html>

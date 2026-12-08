@@ -1,0 +1,127 @@
+/* ============================================================
+   RESPONSIVE.CSS — Media Queries
+   Mobile-first breakpoints: 768px (tablet), 1024px (desktop)
+   ============================================================ */
+
+/* ── Tablet & below (≤1023px) ── */
+@media (max-width: 1023px) {
+  :root { --section-py: 60px; }
+
+  /* Navbar */
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-mobile { display: block; }
+
+  /* Home: packages */
+  .packages-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Home: features */
+  .features-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+  /* Home: testimonials */
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+
+  /* Explore: destinations */
+  .destinations-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Details: grid */
+  .details-grid { grid-template-columns: 1fr; }
+  .details-sidebar { position: static; }
+  .gallery-thumbs { grid-template-columns: repeat(4, 1fr); }
+
+  /* Hero stats */
+  .hero-stats-inner { flex-wrap: wrap; }
+  .hero-stat { flex: 0 0 50%; max-width: none; }
+}
+
+/* ── Tablet portrait (≤768px) ── */
+@media (max-width: 768px) {
+  :root { --section-py: 48px; }
+
+  /* Hero */
+  .hero-content { padding-top: 120px; }
+  .hero-title   { font-size: 2.25rem; }
+  .hero-search  { flex-wrap: wrap; border-radius: var(--r-xl); padding: 16px; }
+  .hero-search input { order: 2; width: 100%; }
+  .hero-search i     { order: 1; }
+  .hero-search button { order: 3; width: 100%; margin-top: 8px; border-radius: var(--r-full); }
+
+  /* Packages */
+  .packages-grid { grid-template-columns: 1fr; }
+
+  /* Testimonials */
+  .testimonials-grid { grid-template-columns: 1fr; }
+
+  /* Features */
+  .features-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  /* Explore filters */
+  .filters-wrapper { flex-direction: column; align-items: stretch; }
+  .filter-search   { max-width: 100%; }
+  .filter-select select { width: 100%; }
+  .filter-actions  { justify-content: flex-end; }
+
+  /* Destinations grid */
+  .destinations-grid { grid-template-columns: 1fr; }
+
+  /* Details hero */
+  .details-hero { height: 50vh; }
+  .details-title { font-size: 2rem; }
+  .gallery-main  { aspect-ratio: 4/3; }
+  .gallery-thumbs { grid-template-columns: repeat(3, 1fr); }
+  .attractions-list { grid-template-columns: 1fr; }
+
+  /* Details hero meta */
+  .details-meta { gap: 12px; }
+
+  /* Section title */
+  .section-title { font-size: 1.75rem; }
+}
+
+/* ── Mobile (≤480px) ── */
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+
+  /* Hero */
+  .hero-title { font-size: 1.9rem; }
+  .hero-subtitle { font-size: 0.9375rem; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .hero-stat { flex: 0 0 50%; }
+  .hero-stat-number { font-size: 1.5rem; }
+
+  /* Features */
+  .features-grid { grid-template-columns: 1fr; }
+
+  /* Buttons */
+  .btn-lg { padding: 14px 28px; font-size: 1rem; }
+
+  /* Gallery thumbs */
+  .gallery-thumbs { grid-template-columns: repeat(2, 1fr); }
+
+  /* Swiper */
+  .popular-destinations .swiper-slide { width: 280px; }
+
+  /* Cards */
+  .card-footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  /* Category pills - scrollable */
+  .category-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .category-pills::-webkit-scrollbar { height: 2px; }
+  .category-pill { flex-shrink: 0; }
+
+  /* Results info */
+  .results-info { flex-direction: column; align-items: flex-start; }
+}
+
+/* ── Large desktop (≥1280px) ── */
+@media (min-width: 1280px) {
+  .destinations-grid { grid-template-columns: repeat(4, 1fr); }
+  .packages-grid { grid-template-columns: repeat(3, 1fr); }
+}

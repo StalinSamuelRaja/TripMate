@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="TripMate — Discover India's most beautiful destinations. Plan your perfect trip with curated guides, budget estimates, and expert travel tips." />
+  <title>TripMate — Discover Your Next Adventure</title>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- AOS Animate on Scroll -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <!-- Project CSS -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════ -->
+  <nav class="navbar transparent" id="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="index.html" class="nav-logo" aria-label="TripMate Home">
+        <i class="fas fa-paper-plane"></i>
+        Trip<em>Mate</em>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="pages/explore.html">Explore</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#why-choose">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="pages/explore.html" class="nav-cta btn">Get Started</a></li>
+      </ul>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <nav class="nav-mobile" id="nav-mobile" aria-label="Mobile navigation">
+    <a href="index.html" class="active">Home</a>
+    <a href="pages/explore.html">Explore</a>
+    <a href="#packages">Packages</a>
+    <a href="#why-choose">About</a>
+    <a href="#contact">Contact</a>
+    <a href="pages/explore.html" class="btn btn-primary btn-full">Get Started</a>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════ -->
+  <section class="hero" id="hero" aria-label="Hero section">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">
+          <i class="fas fa-star"></i> India's #1 Travel Discovery Platform
+        </span>
+
+        <h1 class="hero-title">
+          Discover Your <span>Next</span><br>Adventure
+        </h1>
+
+        <p class="hero-subtitle">
+          Explore breathtaking destinations, discover hidden gems, and plan your perfect journey across India with TripMate.
+        </p>
+
+        <!-- Search -->
+        <div class="hero-search" role="search">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <input
+            type="text"
+            id="hero-search-input"
+            placeholder="Search destinations — Ooty, Goa, Ladakh…"
+            aria-label="Search destinations"
+            autocomplete="off"
+          />
+          <button id="hero-search-btn" aria-label="Search">
+            Explore Now
+          </button>
+        </div>
+
+        <div class="hero-actions">
+          <a href="pages/explore.html" class="btn btn-accent btn-lg">
+            <i class="fas fa-compass"></i> Browse Destinations
+          </a>
+          <a href="#packages" class="btn btn-outline-white btn-lg">
+            <i class="fas fa-suitcase"></i> View Packages
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="hero-stats" aria-label="Platform statistics">
+      <div class="hero-stats-inner container">
+        <div class="hero-stat">
+          <span class="hero-stat-number">120+</span>
+          <span class="hero-stat-label">Destinations</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">28</span>
+          <span class="hero-stat-label">States Covered</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">50K+</span>
+          <span class="hero-stat-label">Happy Travellers</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-number">4.8★</span>
+          <span class="hero-stat-label">Average Rating</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       POPULAR DESTINATIONS
+  ═══════════════════════════════════════ -->
+  <section class="section popular-destinations" id="destinations" aria-labelledby="popular-heading">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Top Picks</span>
+        <h2 class="section-title" id="popular-heading">Popular Destinations</h2>
+        <p class="section-subtitle">
+          Handpicked destinations loved by thousands of travellers — from serene hill stations to vibrant beaches.
+        </p>
+      </div>
+
+      <!-- Swiper Carousel -->
+      <div class="swiper destinations-swiper" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper-wrapper" id="destinations-swiper-wrapper">
+          <!-- Cards injected by home.js -->
+          <div class="swiper-slide">
+            <div class="loading-wrapper">
+              <div class="spinner"></div>
+              <span>Loading destinations…</span>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+
+      <div class="section-actions" data-aos="fade-up">
+        <a href="pages/explore.html" class="btn btn-outline">
+          View All Destinations <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FEATURED PACKAGES
+  ═══════════════════════════════════════ -->
+  <section class="section section-alt" id="packages" aria-labelledby="packages-heading">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Travel Packages</span>
+        <h2 class="section-title" id="packages-heading">Featured Travel Packages</h2>
+        <p class="section-subtitle">Carefully curated packages for every kind of traveller, complete with accommodation, meals and sightseeing.</p>
+      </div>
+
+      <div class="packages-grid" id="packages-grid" data-aos="fade-up" data-aos-delay="100">
+        <!-- Injected by home.js -->
+        <div class="loading-wrapper" style="grid-column:1/-1;">
+          <div class="spinner"></div>
+          <span>Loading packages…</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       WHY CHOOSE TRIPMATE
+  ═══════════════════════════════════════ -->
+  <section class="section" id="why-choose" aria-labelledby="why-heading">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Why TripMate</span>
+        <h2 class="section-title" id="why-heading">Your Perfect Travel Companion</h2>
+        <p class="section-subtitle">Everything you need to plan an unforgettable trip, all in one beautifully designed platform.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <h3>Curated Destinations</h3>
+          <p>Every destination is hand-verified with up-to-date information, authentic photos, and honest reviews.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon"><i class="fas fa-wallet"></i></div>
+          <h3>Budget Transparency</h3>
+          <p>Know exactly what a trip will cost before you book — accurate per-person budget estimates for every destination.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Expert Travel Tips</h3>
+          <p>Insider tips from experienced travellers help you avoid common mistakes and make the most of every trip.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+          <h3>Works Everywhere</h3>
+          <p>Fully responsive design that looks beautiful on desktop, tablet, and mobile — plan anywhere, anytime.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-icon"><i class="fas fa-filter"></i></div>
+          <h3>Smart Filtering</h3>
+          <p>Filter by state, category, and budget. Sort by name or cost to quickly find exactly what you're looking for.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+          <h3>Best Time Guidance</h3>
+          <p>Our best-time-to-visit guides ensure you plan your trip in the ideal season for each destination.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-icon"><i class="fas fa-images"></i></div>
+          <h3>Stunning Photography</h3>
+          <p>High-quality destination photography that inspires and helps you visualise your dream trip before you go.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-icon"><i class="fas fa-star"></i></div>
+          <h3>Verified Reviews</h3>
+          <p>Real reviews from genuine travellers who've visited each destination, so you always know what to expect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       TESTIMONIALS
+  ═══════════════════════════════════════ -->
+  <section class="section section-alt" id="testimonials" aria-labelledby="reviews-heading">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-label">Traveller Reviews</span>
+        <h2 class="section-title" id="reviews-heading">What Travellers Say</h2>
+        <p class="section-subtitle">Thousands of happy travellers share their experiences planning trips with TripMate.</p>
+      </div>
+
+      <div class="testimonials-grid" id="reviews-grid" data-aos="fade-up" data-aos-delay="100">
+        <!-- Injected by home.js -->
+        <div class="loading-wrapper" style="grid-column:1/-1;">
+          <div class="spinner"></div>
+          <span>Loading reviews…</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CTA BANNER
+  ═══════════════════════════════════════ -->
+  <section class="cta-banner" data-aos="fade-up">
+    <div class="container">
+      <span class="section-label">Start Your Journey</span>
+      <h2 class="section-title">Ready to Explore India?</h2>
+      <p class="section-subtitle">
+        Hundreds of breathtaking destinations are waiting for you. Start discovering, start planning, start travelling.
+      </p>
+      <div class="cta-actions">
+        <a href="pages/explore.html" class="btn btn-accent btn-lg">
+          <i class="fas fa-compass"></i> Explore Destinations
+        </a>
+        <a href="#packages" class="btn btn-outline-white btn-lg">
+          <i class="fas fa-suitcase-rolling"></i> Browse Packages
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+  <footer class="footer" id="contact" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <i class="fas fa-paper-plane"></i> Trip<em>Mate</em>
+          </a>
+          <p>Your trusted travel companion for discovering India's most beautiful destinations. Plan smarter, travel better.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="pages/explore.html">Explore Destinations</a>
+          <a href="#packages">Travel Packages</a>
+          <a href="#why-choose">About TripMate</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+
+        <!-- Destinations -->
+        <div class="footer-col">
+          <h4>Top Destinations</h4>
+          <a href="pages/explore.html?category=Hill+Station">Hill Stations</a>
+          <a href="pages/explore.html?category=Beach">Beaches</a>
+          <a href="pages/explore.html?category=Historical">Historical Places</a>
+          <a href="pages/explore.html?category=Adventure">Adventure Spots</a>
+          <a href="pages/explore.html?category=Religious">Religious Sites</a>
+          <a href="pages/explore.html?category=Nature">Nature Retreats</a>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>123 Travel Street, Chennai, Tamil Nadu 600001</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone"></i>
+            <span>+91 98765 43210</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>hello@tripmate.in</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Mon–Sat: 9 AM – 6 PM IST</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2024 TripMate. All rights reserved.</span>
+        <span>Made with <i class="fas fa-heart" style="color:#E74C3C;"></i> for Indian travellers</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Third-party scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <!-- Project scripts (order matters) -->
+  <script src="js/config/api.js"></script>
+  <script src="js/utils/helpers.js"></script>
+  <script src="js/services/destinationService.js"></script>
+  <script src="js/components/navbar.js"></script>
+  <script src="js/components/destinationCard.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore India's most beautiful destinations — filter by category, state, budget and find your perfect getaway." />
+  <title>Explore Destinations — TripMate</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/explore.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar solid" id="navbar" aria-label="Main navigation">
+    <div class="container">
+      <a href="../index.html" class="nav-logo">
+        <i class="fas fa-paper-plane"></i> Trip<em>Mate</em>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="explore.html" class="active">Explore</a></li>
+        <li><a href="../index.html#packages">Packages</a></li>
+        <li><a href="../index.html#why-choose">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a href="explore.html" class="nav-cta btn">Get Started</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav class="nav-mobile" id="nav-mobile">
+    <a href="../index.html">Home</a>
+    <a href="explore.html" class="active">Explore</a>
+    <a href="../index.html#packages">Packages</a>
+    <a href="../index.html#why-choose">About</a>
+    <a href="../index.html#contact">Contact</a>
+    <a href="explore.html" class="btn btn-primary btn-full">Get Started</a>
+  </nav>
+
+  <!-- EXPLORE HEADER -->
+  <header class="explore-header" aria-label="Explore destinations header">
+    <div class="container">
+      <span class="section-label" data-aos="fade-up">Discover India</span>
+      <h1 class="section-title" data-aos="fade-up" data-aos-delay="100">Explore Destinations</h1>
+      <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+        Find your perfect getaway — from breathtaking mountains to sun-kissed beaches and ancient historical wonders.
+      </p>
+    </div>
+  </header>
+
+  <!-- FILTER BAR -->
+  <div class="explore-filters" id="explore-filters" aria-label="Destination filters">
+    <div class="container">
+      <div class="filters-wrapper">
+        <!-- Search -->
+        <div class="filter-search" role="search">
+          <i class="fas fa-search" aria-hidden="true"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search — Ooty, Goa, Ladakh…"
+            aria-label="Search destinations"
+            autocomplete="off"
+          />
+          <button class="clear-search" id="clear-search" aria-label="Clear search" title="Clear search">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <!-- Category -->
+        <div class="filter-select">
+          <select id="category-filter" aria-label="Filter by category">
+            <option value="">All Categories</option>
+            <option value="Hill Station">Hill Stations</option>
+            <option value="Beach">Beaches</option>
+            <option value="Historical">Historical Places</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Nature">Nature</option>
+            <option value="Religious">Religious Places</option>
+          </select>
+        </div>
+
+        <!-- State -->
+        <div class="filter-select">
+          <select id="state-filter" aria-label="Filter by state">
+            <option value="">All States</option>
+            <option value="Tamil Nadu">Tamil Nadu</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Goa">Goa</option>
+            <option value="Rajasthan">Rajasthan</option>
+            <option value="Uttar Pradesh">Uttar Pradesh</option>
+            <option value="Ladakh">Ladakh</option>
+            <option value="Uttarakhand">Uttarakhand</option>
+          </select>
+        </div>
+
+        <!-- Sort -->
+        <div class="filter-select">
+          <select id="sort-filter" aria-label="Sort destinations">
+            <option value="">Sort By</option>
+            <option value="name_asc">Name: A to Z</option>
+            <option value="name_desc">Name: Z to A</option>
+            <option value="budget_asc">Budget: Low to High</option>
+            <option value="budget_desc">Budget: High to Low</option>
+          </select>
+        </div>
+
+        <!-- Clear Filters -->
+        <div class="filter-actions">
+          <button class="btn-clear-filters" id="clear-filters" aria-label="Clear all filters">
+            <i class="fas fa-times"></i> Clear Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div class="category-pills" id="category-pills" role="group" aria-label="Category quick filters">
+        <button class="category-pill active" data-category="">All Destinations</button>
+        <button class="category-pill" data-category="Hill Station"><i class="fas fa-mountain"></i> Hill Stations</button>
+        <button class="category-pill" data-category="Beach"><i class="fas fa-umbrella-beach"></i> Beaches</button>
+        <button class="category-pill" data-category="Historical"><i class="fas fa-landmark"></i> Historical</button>
+        <button class="category-pill" data-category="Adventure"><i class="fas fa-hiking"></i> Adventure</button>
+        <button class="category-pill" data-category="Nature"><i class="fas fa-leaf"></i> Nature</button>
+        <button class="category-pill" data-category="Religious"><i class="fas fa-place-of-worship"></i> Religious</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="explore-main">
+    <div class="container">
+      <!-- Results info -->
+      <div class="results-info" id="results-info">
+        <p class="results-count">
+          Showing <strong id="results-count">0</strong> destinations
+        </p>
+      </div>
+
+      <!-- Destinations Grid -->
+      <div class="destinations-grid" id="destinations-grid" aria-live="polite" aria-label="Destinations list">
+        <!-- Loading State -->
+        <div class="loading-wrapper" style="grid-column:1/-1;" id="loading-state">
+          <div class="spinner"></div>
+          <span>Loading destinations…</span>
+        </div>
+      </div>
+
+      <!-- Load More -->
+      <div class="load-more-wrapper" id="load-more-wrapper" style="display:none;">
+        <button class="btn btn-outline" id="load-more-btn">
+          <i class="fas fa-plus"></i> Load More Destinations
+        </button>
+        <span class="load-more-info" id="load-more-info"></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="nav-logo">
+            <i class="fas fa-paper-plane"></i> Trip<em>Mate</em>
+          </a>
+          <p>Your trusted travel companion for discovering India's most beautiful destinations.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="../index.html">Home</a>
+          <a href="explore.html">Explore Destinations</a>
+          <a href="../index.html#packages">Travel Packages</a>
+          <a href="../index.html#why-choose">About TripMate</a>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <a href="explore.html?category=Hill+Station">Hill Stations</a>
+          <a href="explore.html?category=Beach">Beaches</a>
+          <a href="explore.html?category=Historical">Historical Places</a>
+          <a href="explore.html?category=Adventure">Adventure</a>
+          <a href="explore.html?category=Nature">Nature</a>
+          <a href="explore.html?category=Religious">Religious</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Us</h4>
+          <div class="footer-contact-item">
+            <i class="fas fa-envelope"></i><span>hello@tripmate.in</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-phone"></i><span>+91 98765 43210</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="fas fa-clock"></i><span>Mon–Sat: 9 AM – 6 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 TripMate. All rights reserved.</span>
+        <span>Made with <i class="fas fa-heart" style="color:#E74C3C;"></i> for Indian travellers</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="../js/config/api.js"></script>
+  <script src="../js/utils/helpers.js"></script>
+  <script src="../js/services/destinationService.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/destinationCard.js"></script>
+  <script src="../js/pages/explore.js"></script>
+</body>
+</html>

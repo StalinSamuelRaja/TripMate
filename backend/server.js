@@ -14,8 +14,8 @@ connectDB();
 app.use(cors());
 app.use(express.json());
 
-// Serve static frontend files
-app.use(express.static(path.join(__dirname, '../frontend')));
+// Serve React build in production
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
 
 // API Routes
 app.use('/api/destinations', require('./routes/destinationRoutes'));
@@ -27,9 +27,9 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'TripMate API is running' });
 });
 
-// Serve frontend for all non-API routes (SPA fallback)
+// SPA fallback — serve React app for all non-API routes
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontend/index.html'));
+  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
 });
 
 app.listen(PORT, () => {

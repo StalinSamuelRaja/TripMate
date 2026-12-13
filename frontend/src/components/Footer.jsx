@@ -36,7 +36,7 @@ export default function Footer() {
           <div className="footer-col">
             <h4>Contact Us</h4>
             <div className="footer-contact-item">
-              <i className="fas fa-envelope" /><span>hello@tripmate.in</span>
+              <i className="fas fa-envelope" /><span>jebastin@tripmate.in</span>
             </div>
             <div className="footer-contact-item">
               <i className="fas fa-phone" /><span>+91 96268 52787</span>

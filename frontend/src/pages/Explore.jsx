@@ -1,20 +1,17 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import AOS from 'aos';
 import DestinationCard from '../components/DestinationCard';
 import destinationService from '../services/destinationService';
 import { debounce } from '../utils/helpers.jsx';
 
-const CATEGORIES = ['All', 'Hill Station', 'Beach', 'Historical', 'Adventure', 'Nature', 'Religious'];
-const STATES = ['', 'Tamil Nadu', 'Goa', 'Kerala', 'Rajasthan', 'Uttar Pradesh', 'Ladakh', 'Karnataka', 'Uttarakhand'];
+const CATEGORIES = ['Hill Station', 'Beach', 'Historical', 'Adventure', 'Nature', 'Religious'];
+const STATES = ['Tamil Nadu', 'Goa', 'Kerala', 'Rajasthan', 'Uttar Pradesh', 'Ladakh', 'Karnataka', 'Uttarakhand'];
 
 export default function Explore() {
   const [searchParams] = useSearchParams();
 
   const [destinations, setDestinations] = useState([]);
   const [loading,      setLoading]      = useState(true);
-  const [page,         setPage]         = useState(1);
-  const [hasMore,      setHasMore]      = useState(false);
   const [searchInput,  setSearchInput]  = useState(searchParams.get('search') || '');
 
   const [filters, setFilters] = useState({
@@ -24,13 +21,9 @@ export default function Explore() {
     sort:     '',
   });
 
-  useEffect(() => {
-    AOS.init({ duration: 700, once: true });
-  }, []);
-
-  const fetchDestinations = useCallback(async (currentPage, currentFilters, append = false) => {
+  const fetchDestinations = useCallback(async (currentFilters) => {
     setLoading(true);
-    const params = { page: currentPage, limit: 9 };
+    const params = { page: 1, limit: 50 };
     if (currentFilters.search)   params.search   = currentFilters.search;
     if (currentFilters.category) params.category = currentFilters.category;
     if (currentFilters.state)    params.state    = currentFilters.state;
@@ -38,15 +31,13 @@ export default function Explore() {
 
     const { data } = await destinationService.getAll(params);
     if (data?.data) {
-      setDestinations(prev => append ? [...prev, ...data.data] : data.data);
-      setHasMore(data.pagination?.page < data.pagination?.pages);
+      setDestinations(data.data);
     }
     setLoading(false);
   }, []);
 
   useEffect(() => {
-    setPage(1);
-    fetchDestinations(1, filters, false);
+    fetchDestinations(filters);
   }, [filters, fetchDestinations]);
 
   const debouncedSearch = useCallback(
@@ -59,18 +50,9 @@ export default function Explore() {
     debouncedSearch(e.target.value);
   };
 
-  const setCategory = (cat) =>
-    setFilters(f => ({ ...f, category: cat === 'All' ? '' : cat }));
-
   const clearFilters = () => {
     setSearchInput('');
     setFilters({ search: '', category: '', state: '', sort: '' });
-  };
-
-  const handleLoadMore = () => {
-    const next = page + 1;
-    setPage(next);
-    fetchDestinations(next, filters, true);
   };
 
   return (
@@ -106,7 +88,7 @@ export default function Explore() {
               onChange={e => setFilters(f => ({ ...f, category: e.target.value }))}
             >
               <option value="">All Categories</option>
-              {CATEGORIES.slice(1).map(c => <option key={c} value={c}>{c}</option>)}
+              {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
 
             <select
@@ -115,7 +97,7 @@ export default function Explore() {
               onChange={e => setFilters(f => ({ ...f, state: e.target.value }))}
             >
               <option value="">All States</option>
-              {STATES.filter(Boolean).map(s => <option key={s} value={s}>{s}</option>)}
+              {STATES.map(s => <option key={s} value={s}>{s}</option>)}
             </select>
 
             <select
@@ -134,28 +116,13 @@ export default function Explore() {
               <i className="fas fa-times" /> Clear
             </button>
           </div>
-
-          {/* Category Pills */}
-          <div className="category-pills">
-            {CATEGORIES.map(cat => (
-              <button
-                key={cat}
-                className={`category-pill${
-                  (cat === 'All' && !filters.category) || filters.category === cat ? ' active' : ''
-                }`}
-                onClick={() => setCategory(cat)}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
       {/* Grid */}
       <div className="explore-main">
         <div className="container">
-          {loading && destinations.length === 0 ? (
+          {loading ? (
             <div className="loading-wrapper"><div className="spinner" /></div>
           ) : destinations.length === 0 ? (
             <div className="empty-state">
@@ -168,18 +135,6 @@ export default function Explore() {
               {destinations.map(dest => (
                 <DestinationCard key={dest._id} dest={dest} />
               ))}
-            </div>
-          )}
-
-          {hasMore && (
-            <div style={{ textAlign: 'center', marginTop: 40 }}>
-              <button
-                className="btn btn-primary btn-lg"
-                onClick={handleLoadMore}
-                disabled={loading}
-              >
-                {loading ? 'Loading…' : <><i className="fas fa-plus" /> Load More</>}
-              </button>
             </div>
           )}
         </div>

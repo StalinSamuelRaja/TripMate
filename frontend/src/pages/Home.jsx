@@ -1,8 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import AOS from 'aos';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Pagination, Autoplay } from 'swiper/modules';
 import DestinationCard from '../components/DestinationCard';
 import destinationService from '../services/destinationService';
 
@@ -11,26 +8,16 @@ const FEATURES = [
   ['fa-shield-alt',     'Safe & Trusted',      'Verified listings and secure booking process.'],
   ['fa-wallet',         'Best Prices',         'Competitive rates with no hidden charges.'],
   ['fa-headset',        '24/7 Support',        'Round-the-clock customer support for travellers.'],
-  ['fa-route',          'Custom Itineraries',  'Tailor-made trips to match your preferences.'],
-  ['fa-leaf',           'Eco-Friendly',        'Promoting sustainable and responsible tourism.'],
-  ['fa-camera',         'Hidden Gems',         'Discover off-the-beaten-path destinations.'],
-  ['fa-users',          'Community',           'Join 50K+ travellers sharing their experiences.'],
 ];
-
-const STATS = [['120+','Destinations'],['28','States Covered'],['50K+','Happy Travellers'],['4.8★','Avg Rating']];
 
 export default function Home() {
   const [featured, setFeatured] = useState([]);
   const [packages, setPackages] = useState([]);
   const [reviews,  setReviews]  = useState([]);
   const [search,   setSearch]   = useState('');
-  const [heroLoaded, setHeroLoaded] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
-    AOS.init({ duration: 700, once: true, offset: 60 });
-    const t = setTimeout(() => setHeroLoaded(true), 100);
-
     Promise.allSettled([
       destinationService.getFeatured(),
       destinationService.getPackages(),
@@ -40,8 +27,6 @@ export default function Home() {
       if (pkgs.value?.data?.data) setPackages(pkgs.value.data.data);
       if (revs.value?.data?.data) setReviews(revs.value.data.data);
     });
-
-    return () => clearTimeout(t);
   }, []);
 
   const handleSearch = (e) => {
@@ -52,14 +37,11 @@ export default function Home() {
   return (
     <main>
       {/* ── HERO ── */}
-      <section className={`hero${heroLoaded ? ' loaded' : ''}`} aria-label="Hero section">
+      <section className="hero loaded" aria-label="Hero section">
         <div className="hero-bg" />
         <div className="hero-overlay" />
         <div className="container">
           <div className="hero-content">
-            <div className="hero-badge">
-              <i className="fas fa-star" /> India's #1 Travel Discovery Platform
-            </div>
             <h1 className="hero-title">
               Discover Your <span>Next</span><br />Adventure
             </h1>
@@ -75,7 +57,7 @@ export default function Home() {
                 value={search}
                 onChange={e => setSearch(e.target.value)}
               />
-              <button type="submit">Explore Now</button>
+              <button type="submit">Search</button>
             </form>
             <div className="hero-actions">
               <Link to="/explore" className="btn btn-outline-white btn-lg">
@@ -87,49 +69,30 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="hero-stats" aria-label="Platform statistics">
-          <div className="hero-stats-inner">
-            {STATS.map(([n, l]) => (
-              <div className="hero-stat" key={l}>
-                <span className="hero-stat-number">{n}</span>
-                <span className="hero-stat-label">{l}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* ── POPULAR DESTINATIONS ── */}
       <section className="section popular-destinations" aria-label="Popular destinations">
         <div className="container">
-          <div className="section-header" data-aos="fade-up">
+          <div className="section-header">
             <span className="section-label">Top Picks</span>
             <h2 className="section-title">Popular Destinations</h2>
             <p className="section-subtitle">
-              Handpicked destinations loved by thousands of travellers — from serene hill
-              stations to vibrant beaches.
+              Handpicked destinations loved by thousands of travellers.
             </p>
           </div>
 
           {featured.length > 0 ? (
-            <Swiper
-              modules={[Pagination, Autoplay]}
-              spaceBetween={24}
-              slidesPerView="auto"
-              pagination={{ clickable: true }}
-              autoplay={{ delay: 3500, disableOnInteraction: false }}
-            >
-              {featured.map(dest => (
-                <SwiperSlide key={dest._id} style={{ width: 320 }}>
-                  <DestinationCard dest={dest} />
-                </SwiperSlide>
+            <div className="destinations-grid">
+              {featured.slice(0, 3).map(dest => (
+                <DestinationCard key={dest._id} dest={dest} />
               ))}
-            </Swiper>
+            </div>
           ) : (
             <div className="loading-wrapper"><div className="spinner" /></div>
           )}
 
-          <div className="section-actions" data-aos="fade-up">
+          <div className="section-actions">
             <Link to="/explore" className="btn btn-primary btn-lg">
               <i className="fas fa-compass" /> Explore All Destinations
             </Link>
@@ -140,17 +103,16 @@ export default function Home() {
       {/* ── PACKAGES ── */}
       <section className="section section-alt" id="packages" aria-label="Travel packages">
         <div className="container">
-          <div className="section-header" data-aos="fade-up">
+          <div className="section-header">
             <span className="section-label">Travel Packages</span>
             <h2 className="section-title">Curated Travel Packages</h2>
             <p className="section-subtitle">
-              Carefully curated packages for every kind of traveller, complete with
-              accommodation, meals and sightseeing.
+              Carefully curated packages for every kind of traveller.
             </p>
           </div>
           <div className="packages-grid">
-            {packages.slice(0, 3).map((pkg, i) => (
-              <div className="package-card" key={pkg._id} data-aos="fade-up" data-aos-delay={i * 100}>
+            {packages.slice(0, 3).map((pkg) => (
+              <div className="package-card" key={pkg._id}>
                 <div className="package-img">
                   <img src={pkg.image} alt={pkg.name} loading="lazy" />
                   <span className="package-duration">
@@ -185,16 +147,16 @@ export default function Home() {
       {/* ── WHY CHOOSE ── */}
       <section className="section" id="why-choose" aria-label="Why choose TripMate">
         <div className="container">
-          <div className="section-header" data-aos="fade-up">
+          <div className="section-header">
             <span className="section-label">Why TripMate</span>
             <h2 className="section-title">Your Perfect Travel Companion</h2>
             <p className="section-subtitle">
-              We make travel planning effortless, memorable and affordable for every Indian traveller.
+              We make travel planning effortless and affordable for every traveller.
             </p>
           </div>
           <div className="features-grid">
-            {FEATURES.map(([icon, title, desc], i) => (
-              <div className="feature-card" key={title} data-aos="fade-up" data-aos-delay={(i % 4) * 80}>
+            {FEATURES.map(([icon, title, desc]) => (
+              <div className="feature-card" key={title}>
                 <div className="feature-icon"><i className={`fas ${icon}`} /></div>
                 <h3>{title}</h3>
                 <p>{desc}</p>
@@ -207,7 +169,7 @@ export default function Home() {
       {/* ── TESTIMONIALS ── */}
       <section className="section section-alt" aria-label="Traveller reviews">
         <div className="container">
-          <div className="section-header" data-aos="fade-up">
+          <div className="section-header">
             <span className="section-label">Testimonials</span>
             <h2 className="section-title">What Travellers Say</h2>
             <p className="section-subtitle">
@@ -215,8 +177,8 @@ export default function Home() {
             </p>
           </div>
           <div className="testimonials-grid">
-            {reviews.map((rev, i) => (
-              <div className="review-card" key={rev._id} data-aos="fade-up" data-aos-delay={i * 100}>
+            {reviews.map((rev) => (
+              <div className="review-card" key={rev._id}>
                 <div className="review-header">
                   <img src={rev.userAvatar} alt={rev.userName} className="review-avatar" />
                   <div>
@@ -239,18 +201,14 @@ export default function Home() {
       {/* ── CTA ── */}
       <section className="cta-banner" aria-label="Call to action">
         <div className="container">
-          <span className="section-label">Start Today</span>
           <h2 className="section-title">Ready for Your Next Adventure?</h2>
           <p className="section-subtitle">
-            Join thousands of travellers discovering the beauty of India with TripMate.
+            Explore the beauty of India with TripMate.
           </p>
           <div className="cta-actions">
             <Link to="/explore" className="btn btn-accent btn-lg">
               <i className="fas fa-compass" /> Explore Destinations
             </Link>
-            <a href="#packages" className="btn btn-outline-white btn-lg">
-              <i className="fas fa-suitcase" /> View Packages
-            </a>
           </div>
         </div>
       </section>

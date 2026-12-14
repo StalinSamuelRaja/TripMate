@@ -7,31 +7,31 @@
 
 /* ── CSS Custom Properties ── */
 :root {
-  /* Brand Colors — Deep Midnight Teal + Soft Pearl + Vibrant Neon Lime */
-  --primary:        #0B2D2D;
-  --primary-light:  #1A5C5C;
-  --secondary:      #1E8575;
-  --accent:         #AAFF00;
-  --accent-dark:    #88CC00;
-  --accent-light:   #EFFFCC;
-  --success:        #27AE60;
-  --danger:         #E74C3C;
+  /* Brand Colors — Simple Blue */
+  --primary:        #1a56db;
+  --primary-light:  #3b82f6;
+  --secondary:      #2563eb;
+  --accent:         #1a56db;
+  --accent-dark:    #1e40af;
+  --accent-light:   #dbeafe;
+  --success:        #16a34a;
+  --danger:         #dc2626;
 
-  /* Neutrals — Pearl tones */
+  /* Neutrals */
   --white:          #FFFFFF;
-  --light-bg:       #F5F0E8;
-  --light-gray:     #EDE8DF;
-  --border:         #DDD8CE;
+  --light-bg:       #f8fafc;
+  --light-gray:     #f1f5f9;
+  --border:         #e2e8f0;
 
   /* Text */
-  --text-dark:      #0B1E1E;
-  --text-medium:    #3D5050;
-  --text-light:     #6B8080;
+  --text-dark:      #1e293b;
+  --text-medium:    #475569;
+  --text-light:     #94a3b8;
 
   /* Gradients */
-  --grad-primary:   linear-gradient(135deg, #0B2D2D 0%, #1E8575 100%);
-  --grad-hero:      linear-gradient(135deg, rgba(11,45,45,0.88) 0%, rgba(30,133,117,0.70) 100%);
-  --grad-card:      linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.20) 60%, transparent 100%);
+  --grad-primary:   linear-gradient(135deg, #1a56db 0%, #3b82f6 100%);
+  --grad-hero:      linear-gradient(135deg, rgba(26,86,219,0.85) 0%, rgba(59,130,246,0.70) 100%);
+  --grad-card:      linear-gradient(to top, rgba(0,0,0,0.70) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
 
   /* Shadows */
   --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
@@ -129,23 +129,18 @@ h1,h2,h3,h4,h5,h6 { line-height: 1.2; }
   white-space: nowrap;
 }
 .btn-primary {
-  background: var(--grad-primary);
+  background: var(--primary);
   color: var(--white);
-  box-shadow: 0 4px 15px rgba(11,45,45,0.35);
 }
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(11,45,45,0.5);
+  background: var(--accent-dark);
 }
 .btn-accent {
   background: var(--accent);
-  color: var(--primary);
-  box-shadow: 0 4px 15px rgba(170,255,0,0.4);
+  color: var(--white);
 }
 .btn-accent:hover {
   background: var(--accent-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(170,255,0,0.5);
 }
 .btn-outline {
   background: transparent;

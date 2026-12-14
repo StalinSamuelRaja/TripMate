@@ -64,7 +64,7 @@
 .navbar.scrolled .nav-links a,
 .navbar.solid    .nav-links a { color: var(--text-medium); }
 .nav-links a:hover,
-.nav-links a.active { color: var(--white); }
+.nav-links a.active { color: var(--accent); }
 .navbar.scrolled .nav-links a:hover,
 .navbar.solid    .nav-links a:hover { color: var(--primary); background: var(--light-gray); }
 .navbar.scrolled .nav-links a.active,
@@ -72,15 +72,15 @@
 
 /* Nav CTA */
 .nav-cta {
-  background: var(--primary) !important;
-  color: var(--white) !important;
+  background: var(--accent) !important;
+  color: var(--primary) !important;
   padding: 9px 22px;
   border-radius: var(--r-full);
   font-weight: 600;
 }
 .navbar.scrolled .nav-cta,
-.navbar.solid    .nav-cta { background: var(--primary) !important; }
-.nav-cta:hover { background: var(--accent-dark) !important; }
+.navbar.solid    .nav-cta { background: var(--accent) !important; }
+.nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
 
 /* Hamburger */
 .nav-toggle {

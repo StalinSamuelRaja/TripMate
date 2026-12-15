@@ -4,83 +4,73 @@
    ============================================================ */
 
 /* ── NAVBAR ── */
-.navbar {
+
+/* Top brand bar — dark navy */
+.nav-brand-bar {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
-  height: var(--nav-height);
-  display: flex;
-  align-items: center;
-  transition: background var(--t-normal), box-shadow var(--t-normal);
+  z-index: 1001;
+  background: var(--primary);
+  padding: 14px 0;
+  text-align: center;
 }
-.navbar.transparent { background: transparent; }
-.navbar.scrolled,
-.navbar.solid {
-  background: var(--white);
-  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+.nav-brand-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+.nav-brand-logo span {
+  font-size: 0.875rem;
+  font-weight: 400;
+  font-style: italic;
+  opacity: 0.85;
+  letter-spacing: 0.05em;
 }
 
+/* Links bar — teal */
+.navbar {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--secondary);
+}
 .navbar .container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   width: 100%;
-}
-
-/* Logo */
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--white);
-  transition: color var(--t-normal);
-}
-.navbar.scrolled .nav-logo,
-.navbar.solid    .nav-logo { color: var(--primary); }
-.nav-logo i { color: var(--accent); font-size: 1.6rem; }
-.nav-logo span em {
-  font-style: normal;
-  color: var(--accent);
+  position: relative;
 }
 
 /* Nav Links */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0;
 }
 .nav-links a {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
-  padding: 8px 14px;
-  border-radius: var(--r-sm);
+  padding: 14px 28px;
   color: rgba(255,255,255,0.90);
-  transition: all var(--t-fast);
+  display: block;
+  transition: background var(--t-fast);
 }
-.navbar.scrolled .nav-links a,
-.navbar.solid    .nav-links a { color: var(--text-medium); }
 .nav-links a:hover,
-.nav-links a.active { color: var(--accent); }
-.navbar.scrolled .nav-links a:hover,
-.navbar.solid    .nav-links a:hover { color: var(--primary); background: var(--light-gray); }
-.navbar.scrolled .nav-links a.active,
-.navbar.solid    .nav-links a.active { color: var(--primary); font-weight: 600; }
-
-/* Nav CTA */
-.nav-cta {
-  background: var(--accent) !important;
-  color: var(--primary) !important;
-  padding: 9px 22px;
-  border-radius: var(--r-full);
-  font-weight: 600;
+.nav-links a.active {
+  background: rgba(0,0,0,0.15);
+  color: var(--white);
 }
-.navbar.scrolled .nav-cta,
-.navbar.solid    .nav-cta { background: var(--accent) !important; }
-.nav-cta:hover { background: var(--accent-dark) !important; transform: translateY(-1px); }
 
 /* Hamburger */
 .nav-toggle {
@@ -91,6 +81,8 @@
   cursor: pointer;
   background: none;
   border: none;
+  position: absolute;
+  right: 24px;
 }
 .nav-toggle span {
   display: block;
@@ -100,8 +92,6 @@
   border-radius: 2px;
   transition: all var(--t-normal);
 }
-.navbar.scrolled .nav-toggle span,
-.navbar.solid    .nav-toggle span { background: var(--primary); }
 .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .nav-toggle.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
 .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
@@ -110,12 +100,11 @@
 .nav-mobile {
   display: none;
   position: fixed;
-  top: var(--nav-height);
+  top: 120px;
   left: 0;
   right: 0;
-  background: var(--white);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-  padding: 20px 24px 28px;
+  background: var(--primary);
+  padding: 8px 0 16px;
   z-index: 999;
   transform: translateY(-10px);
   opacity: 0;
@@ -129,16 +118,14 @@
 }
 .nav-mobile a {
   display: block;
-  padding: 12px 0;
+  padding: 12px 24px;
   font-size: 1rem;
   font-weight: 500;
-  color: var(--text-dark);
-  border-bottom: 1px solid var(--border);
-  transition: color var(--t-fast);
+  color: rgba(255,255,255,0.85);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 .nav-mobile a:last-child { border-bottom: none; }
-.nav-mobile a:hover, .nav-mobile a.active { color: var(--primary); font-weight: 600; }
-.nav-mobile .btn { margin-top: 16px; display: block; text-align: center; }
+.nav-mobile a:hover { color: var(--white); background: rgba(255,255,255,0.08); }
 
 /* ── DESTINATION CARD ── */
 .destination-card {

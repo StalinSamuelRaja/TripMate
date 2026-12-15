@@ -7,31 +7,31 @@
 
 /* ── CSS Custom Properties ── */
 :root {
-  /* Brand Colors — Deep Midnight Teal + Soft Pearl + Vibrant Neon Lime */
-  --primary:        #0B2D2D;
-  --primary-light:  #1A5C5C;
-  --secondary:      #1E8575;
-  --accent:         #AAFF00;
-  --accent-dark:    #88CC00;
-  --accent-light:   #EFFFCC;
+  /* Brand Colors — Navy Blue + Teal Green */
+  --primary:        #0D2137;
+  --primary-light:  #1a3a5c;
+  --secondary:      #1A9080;
+  --accent:         #1A9080;
+  --accent-dark:    #157060;
+  --accent-light:   #e0f5f2;
   --success:        #27AE60;
   --danger:         #E74C3C;
 
-  /* Neutrals — Pearl tones */
+  /* Neutrals */
   --white:          #FFFFFF;
-  --light-bg:       #F5F0E8;
-  --light-gray:     #EDE8DF;
-  --border:         #DDD8CE;
+  --light-bg:       #f0f4f8;
+  --light-gray:     #e8edf2;
+  --border:         #d0d8e0;
 
   /* Text */
-  --text-dark:      #0B1E1E;
-  --text-medium:    #3D5050;
-  --text-light:     #6B8080;
+  --text-dark:      #0D2137;
+  --text-medium:    #3a5068;
+  --text-light:     #6b8090;
 
   /* Gradients */
-  --grad-primary:   linear-gradient(135deg, #0B2D2D 0%, #1E8575 100%);
-  --grad-hero:      linear-gradient(135deg, rgba(11,45,45,0.88) 0%, rgba(30,133,117,0.70) 100%);
-  --grad-card:      linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.20) 60%, transparent 100%);
+  --grad-primary:   linear-gradient(135deg, #0D2137 0%, #1A9080 100%);
+  --grad-hero:      linear-gradient(135deg, rgba(13,33,55,0.90) 0%, rgba(26,144,128,0.75) 100%);
+  --grad-card:      linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
 
   /* Shadows */
   --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
@@ -46,7 +46,7 @@
   /* Layout */
   --container-max: 1240px;
   --section-py:    80px;
-  --nav-height:    72px;
+  --nav-height:    120px;
 
   /* Radius */
   --r-sm:   4px;
@@ -129,23 +129,18 @@ h1,h2,h3,h4,h5,h6 { line-height: 1.2; }
   white-space: nowrap;
 }
 .btn-primary {
-  background: var(--grad-primary);
+  background: var(--secondary);
   color: var(--white);
-  box-shadow: 0 4px 15px rgba(11,45,45,0.35);
 }
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(11,45,45,0.5);
+  background: var(--accent-dark);
 }
 .btn-accent {
-  background: var(--accent);
-  color: var(--primary);
-  box-shadow: 0 4px 15px rgba(170,255,0,0.4);
+  background: var(--secondary);
+  color: var(--white);
 }
 .btn-accent:hover {
   background: var(--accent-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(170,255,0,0.5);
 }
 .btn-outline {
   background: transparent;

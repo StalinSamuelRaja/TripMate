@@ -16,22 +16,23 @@ export default function Navbar() {
 
   return (
     <>
-      <nav className="navbar scrolled" id="navbar" aria-label="Main navigation">
+      {/* Brand bar — dark navy */}
+      <div className="nav-brand-bar">
+        <Link to="/" className="nav-brand-logo">
+          TRIPMATE
+          <span>Your Travel Partner</span>
+        </Link>
+      </div>
+
+      {/* Links bar — teal */}
+      <nav className="navbar" id="navbar" aria-label="Main navigation">
         <div className="container">
-          <Link to="/" className="nav-logo">
-            <i className="fas fa-paper-plane" /> Trip<em>Mate</em>
-          </Link>
           <ul className="nav-links" role="list">
-            <li><Link to="/">Home</Link></li>
-            <li>
-              <Link to="/explore" className={location.pathname === '/explore' ? 'active' : ''}>
-                Explore
-              </Link>
-            </li>
-            <li><a href="/#packages">Packages</a></li>
+            <li><Link to="/" className={location.pathname === '/' ? 'active' : ''}>Home</Link></li>
+            <li><Link to="/explore" className={location.pathname === '/explore' ? 'active' : ''}>Destinations</Link></li>
+            <li><a href="/#packages">Trip Planner</a></li>
             <li><a href="/#why-choose">About</a></li>
-            <li><a href="/#contact">Contact</a></li>
-            <li><Link to="/explore" className="nav-cta btn">Get Started</Link></li>
+            <li><a href="/#contact">Contact Us</a></li>
           </ul>
           <button
             className={`nav-toggle${mobileOpen ? ' open' : ''}`}
@@ -44,13 +45,13 @@ export default function Navbar() {
         </div>
       </nav>
 
+      {/* Mobile menu */}
       <nav className={`nav-mobile${mobileOpen ? ' open' : ''}`} id="nav-mobile">
         <Link to="/">Home</Link>
-        <Link to="/explore" className={location.pathname === '/explore' ? 'active' : ''}>Explore</Link>
-        <a href="/#packages">Packages</a>
+        <Link to="/explore">Destinations</Link>
+        <a href="/#packages">Trip Planner</a>
         <a href="/#why-choose">About</a>
-        <a href="/#contact">Contact</a>
-        <Link to="/explore" className="btn btn-primary btn-full">Get Started</Link>
+        <a href="/#contact">Contact Us</a>
       </nav>
     </>
   );

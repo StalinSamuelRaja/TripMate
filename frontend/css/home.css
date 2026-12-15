@@ -4,7 +4,7 @@
 
 /* ── HERO ── */
 .hero {
-  background: var(--grad-primary);
+  background: var(--light-bg);
   padding: 80px 0 60px;
   text-align: center;
 }
@@ -21,11 +21,12 @@
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 16px;
+  color: var(--primary);
 }
-.hero-title span { color: var(--accent); }
+.hero-title span { color: var(--secondary); }
 .hero-subtitle {
   font-size: 1.0625rem;
-  color: rgba(255,255,255,0.85);
+  color: var(--text-medium);
   line-height: 1.6;
   margin-bottom: 32px;
 }
@@ -58,7 +59,7 @@
 }
 .hero-search input::placeholder { color: var(--text-light); }
 .hero-search button {
-  background: var(--primary);
+  background: var(--secondary);
   color: var(--white);
   border: none;
   padding: 10px 22px;

@@ -5,19 +5,8 @@
 /* ── EXPLORE HEADER ── */
 .explore-header {
   background: var(--grad-primary);
-  padding: 120px 0 56px;
+  padding: 60px 0 40px;
   text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.explore-header::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1920&q=80');
-  background-size: cover;
-  background-position: center;
-  opacity: 0.15;
 }
 .explore-header .container { position: relative; z-index: 1; }
 .explore-header .section-title { color: var(--white); }

@@ -6,15 +6,15 @@ export default function DestinationCard({ dest }) {
     <div className="destination-card">
       <div className="card-image-wrapper">
         <img src={dest.image} alt={dest.name} loading="lazy" />
-        <div className="card-gradient" />
-        <span className="card-category">{dest.category}</span>
-        <div className="card-rating">
-          <i className="fas fa-star" />
-          <span>{dest.rating?.toFixed(1)}</span>
-        </div>
       </div>
 
       <div className="card-body">
+        <div className="card-top-row">
+          <span className="card-category-tag">{dest.category}</span>
+          <span className="card-rating-tag">
+            <i className="fas fa-star" /> {dest.rating?.toFixed(1)}
+          </span>
+        </div>
         <div className="card-location">
           <i className="fas fa-map-marker-alt" />
           <span>{dest.state}</span>
@@ -33,7 +33,7 @@ export default function DestinationCard({ dest }) {
             <strong>{formatBudget(dest.estimatedBudget)}</strong>
           </div>
           <Link to={`/destination/${dest._id}`} className="btn btn-primary btn-sm">
-            View Details <i className="fas fa-arrow-right" />
+            View Details
           </Link>
         </div>
       </div>

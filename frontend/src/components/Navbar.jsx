@@ -2,20 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 export default function Navbar() {
-  const [scrolled, setScrolled]     = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-
-  const isTransparent =
-    location.pathname === '/' || location.pathname.startsWith('/destination');
-
-  useEffect(() => {
-    setScrolled(false);
-    if (!isTransparent) return;
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [isTransparent, location.pathname]);
 
   useEffect(() => {
     setMobileOpen(false);
@@ -26,11 +14,9 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [mobileOpen]);
 
-  const navClass = `navbar${isTransparent && !scrolled ? ' transparent' : ' scrolled'}`;
-
   return (
     <>
-      <nav className={navClass} id="navbar" aria-label="Main navigation">
+      <nav className="navbar scrolled" id="navbar" aria-label="Main navigation">
         <div className="container">
           <Link to="/" className="nav-logo">
             <i className="fas fa-paper-plane" /> Trip<em>Mate</em>
